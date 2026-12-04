@@ -14,9 +14,9 @@
   .cond { font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; }
 
   /* top strip */
-  #strip { height: 22px; background: #14202e; color: #f4ead2; display: flex;
+  #strip { height: 23px; background: #14202e; color: #f4ead2; display: flex;
     align-items: center; justify-content: space-between; padding: 0 12px;
-    font: 700 11.5px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; letter-spacing: .6px; }
+    font: 700 13px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; letter-spacing: .4px; }
   #strip b { color: #f2b544; }
   #date { text-align: center; font: 700 56px/57px Georgia, serif; letter-spacing: -.5px;
     color: #14202e; margin-top: 3px; }
@@ -373,7 +373,7 @@ function fields() { return new Set([LEAD, ...CARDS, ...BRIEFS].filter(Boolean).m
 function build() {
   const total = (LEAD ? 1 : 0) + CARDS.length + BRIEFS.length;
   const rc = uniqueRegions();
-  $('strip').innerHTML = `<span>THE WORLD IN ONE DAY</span><span><b>${total} STORIES · ${Object.keys(rc).length} REGIONS · ${fields()} FIELDS</b> · EVERY ONE HAPPENED OR WAS FIRST REPORTED ON ${DAY.short.replace('FRI', 'FRIDAY')}, UTC</span>`;
+  $('strip').innerHTML = `<span>THE WORLD IN ONE DAY</span><span><b>${total} STORIES · ${Object.keys(rc).length} REGIONS · ${fields()} FIELDS</b> · ALL HAPPENED OR WERE FIRST REPORTED THIS FRIDAY, 4 DECEMBER</span>`;
   $('date').textContent = DAY.name;
   $('summary').textContent = SUMMARY;
   $('nums').innerHTML = NUMS.map(([v, k]) => `<div class="num"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
