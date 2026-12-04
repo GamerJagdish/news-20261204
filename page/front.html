@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friday 4 December 2026 — the world in one day</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body {
+    background: #f5efe2; color: #17202b;
+    font-family: Bahnschrift, 'Segoe UI', Arial, sans-serif;
+  }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+  .cond { font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; }
+
+  /* top strip */
+  #strip { height: 22px; background: #14202e; color: #f4ead2; display: flex;
+    align-items: center; justify-content: space-between; padding: 0 12px;
+    font: 700 11.5px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; letter-spacing: .6px; }
+  #strip b { color: #f2b544; }
+  #date { text-align: center; font: 700 56px/57px Georgia, serif; letter-spacing: -.5px;
+    color: #14202e; margin-top: 3px; }
+  #summary { text-align: center; font: italic 700 17px/21px Georgia, serif; color: #a5141c;
+    margin: 0 10px 3px; }
+
+  /* numbers band */
+  #nums { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0 10px;
+    border-top: 2px solid #14202e; border-bottom: 1px solid #14202e; }
+  .num { padding: 2px 7px 3px; border-left: 1px solid #c9bda4; }
+  .num:first-child { border-left: 0; }
+  .num .v { font: 700 25px/27px Georgia, serif; color: #a5141c; white-space: nowrap; }
+  .num .k { font: 600 11.5px/13px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #17202b; }
+
+  /* UTC strip + region chips */
+  #utc { margin: 4px 10px 0; height: 21px; background: #14202e; color: #f4ead2; display: flex;
+    align-items: center; gap: 13px; padding: 0 9px; white-space: nowrap; overflow: hidden;
+    font: 600 12px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; }
+  #utc .lab { color: #f2b544; font-weight: 700; letter-spacing: .5px; }
+  #utc .t { color: #f2b544; font-weight: 700; margin-right: 3px; }
+  #chips { margin: 3px 10px 0; display: flex; gap: 3px; height: 17px; }
+  .chip { flex: 1; color: #fff; text-align: center; border-radius: 2px;
+    font: 700 10.5px/17px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; letter-spacing: .3px; white-space: nowrap; }
+
+  /* hero row */
+  #hero { display: grid; grid-template-columns: 682px 1fr; gap: 6px; margin: 5px 10px 0; height: 194px; }
+  .lead { background: #fffdf7; border: 1px solid #c9bda4; display: grid; grid-template-columns: 300px 1fr; }
+  .lead .art { position: relative; height: 192px; overflow: hidden; }
+  .lead .txt { padding: 6px 10px 5px; display: flex; flex-direction: column; }
+  .kick { font: 700 11px/13px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; letter-spacing: .5px; color: #a5141c; text-transform: uppercase; }
+  .lead h1 { font: 700 24px/26px Georgia, serif; margin: 3px 0 4px; color: #101820; }
+  .lead .deck { font: 13px/16px 'Segoe UI', Arial, sans-serif; color: #26303b; }
+  .lead .why { font: 12.5px/15px 'Segoe UI', Arial, sans-serif; color: #26303b; margin-top: 4px; }
+  .why b { color: #a5141c; font: 700 11px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; letter-spacing: .4px; margin-right: 3px; }
+  .src { font: 11px/13px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #6b6253; margin-top: auto; }
+  .src .when { color: #14202e; font-weight: 700; margin-right: 4px; }
+
+  #map { background: #fffdf7; border: 1px solid #c9bda4; padding: 4px 6px; position: relative; }
+  #map .mh { display: flex; justify-content: space-between; font: 700 11.5px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #a5141c; letter-spacing: .5px; }
+  #map .mh span { color: #6b6253; font-weight: 600; letter-spacing: 0; }
+  #map .key { font: 600 10.5px/12.5px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #26303b;
+    display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2px; }
+  #map .key i { font-style: normal; color: #a5141c; font-weight: 700; margin-right: 2px; }
+
+  /* badges */
+  .badge { display: inline-block; color: #fff; font: 700 9.5px/14px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif;
+    letter-spacing: .5px; padding: 0 5px; border-radius: 2px; vertical-align: 1px; }
+  .OFFICIAL { background: #1f4e79; } .CONFIRMED { background: #2a7a3b; }
+  .REPORTED { background: #c07a12; } .CLAIM { background: #8a2a8a; }
+
+  /* cards */
+  #cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 5px 10px 0; }
+  .card { background: #fffdf7; border: 1px solid #c9bda4; height: 124px; display: grid; grid-template-columns: 90px 1fr; }
+  .card .art { position: relative; overflow: hidden; height: 122px; }
+  .card .txt { padding: 4px 6px 3px 7px; display: flex; flex-direction: column; min-width: 0; }
+  .card h2 { font: 700 14.2px/16px Georgia, serif; color: #101820; margin: 2px 0 2px; }
+  .card .deck { font: 11.5px/13.5px 'Segoe UI', Arial, sans-serif; color: #2b3540; }
+  .card .kick { font-size: 10.5px; }
+  .n { position: absolute; left: 4px; top: 4px; width: 19px; height: 19px; border-radius: 50%; background: #14202e;
+    color: #fff; font: 700 11px/19px Bahnschrift, sans-serif; text-align: center; border: 1.5px solid #fff; }
+  .lead .n { width: 26px; height: 26px; font-size: 15px; line-height: 23px; }
+  .lab { position: absolute; left: 0; right: 0; bottom: 0; background: #a5141c; color: #fff; text-align: center;
+    font: 700 12px/16px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; letter-spacing: .3px; padding: 1px 2px; }
+  .lead .lab { font-size: 19px; line-height: 25px; left: 8px; right: 8px; bottom: 8px; border: 2px solid #fff; }
+  .card .src .badge { font-size: 8.5px; line-height: 12px; padding: 0 3px; }
+  .card .src { white-space: nowrap; overflow: hidden; }
+  .lead .badge { position: absolute; left: 38px; top: 9px; font-size: 11px; line-height: 16px; }
+
+  /* briefs */
+  #also { margin: 6px 10px 0; }
+  #also .ah { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #14202e; }
+  #also .ah b { font: 700 16px Georgia, serif; color: #14202e; letter-spacing: .3px; }
+  #also .ah span { font: 600 11.5px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #a5141c; }
+  #briefs { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 10px; margin-top: 2px; }
+  .br { display: flex; align-items: baseline; gap: 4px; height: 16.4px; white-space: nowrap; overflow: hidden;
+    font: 12.4px/16.4px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #17202b; }
+  .br .no { font-weight: 700; color: #fff; min-width: 19px; text-align: center; border-radius: 2px; font-size: 10.5px; line-height: 14px; }
+  .br .pl { font-weight: 700; }
+  .br .so { color: #7a705f; font-size: 10.5px; margin-left: auto; padding-left: 3px; }
+  .br .badge { font-size: 8.5px; line-height: 12px; padding: 0 3px; }
+
+  #check { margin: 5px 10px 0; border: 2px solid #a5141c; background: #fff7f2; padding: 3px 8px;
+    font: 12px/15px 'Segoe UI', Arial, sans-serif; color: #26303b; }
+  #check .tag { background: #a5141c; color: #fff; font: 700 11px/15px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif;
+    padding: 0 6px; margin-right: 6px; letter-spacing: .5px; }
+  #check b { color: #14202e; }
+  #foot { position: absolute; left: 0; right: 0; bottom: 0; height: 21px; background: #14202e; color: #f4ead2;
+    display: flex; align-items: center; gap: 8px; padding: 0 10px;
+    font: 600 11px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; }
+  #foot .r { margin-left: auto; color: #f2b544; }
+</style>
+</head>
+<body>
+<div id="strip"></div>
+<div id="date"></div>
+<div id="summary"></div>
+<div id="nums"></div>
+<div id="utc"></div>
+<div id="chips"></div>
+<div id="hero"><div class="lead" id="leadbox"></div><div id="map"></div></div>
+<div id="cards"></div>
+<div id="also"><div class="ah"><b></b><span></span></div><div id="briefs"></div></div>
+<div id="check"></div>
+<div id="foot"></div>
+
+<script>
+/* ===================== the day's data ===================== */
+const DAY = { name: 'Friday 4 December 2026', short: 'FRI 4 DEC 2026', word: 'Friday' };
+const SUMMARY = 'AI sell-off sinks Asian stocks · India raises rates half a point · Yoon’s sentence cut to 23 years';
+const NUMS = [
+  ['−5.0%', 'Kospi close, Seoul · story 1'],
+  ['6.00%', 'India’s repo rate, up 0.5 pt · 2'],
+  ['23 years', 'Yoon’s cut sentence · 3'],
+  ['62 dead', 'Papua riots, police toll · 11'],
+  ['41.7°C', 'Sydney Airport heat · 9'],
+  ['14 million', 'Woolworths customer records · 10'],
+];
+const UTC = [
+  ['≈03:00', 'Sydney passes 41°C'],
+  ['04:20', 'Woolworths hack disclosed'],
+  ['≈04:30', 'RBI hikes to 6%'],
+  ['≈06:00', 'Papua toll: 62'],
+  ['≈06:30', 'Kospi closes −5.0%'],
+  ['09:00', 'Shadow-fleet talks, Paris'],
+];
+
+/* scene helpers used only by today's stories */
+const arrowUp = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><polygon points="0,-30 22,-6 9,-6 9,26 -9,26 -9,-6 -22,-6" fill="${c}"/></g>`;
+const doc = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fffdf7" stroke="#8a8170"/>` +
+  [0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${x + 6}" y="${y + 8 + i * 8}" width="${w - 12 - (i % 3) * 8}" height="3" fill="#b8ae98"/>`).join('');
+const stamp = (x, y, t, c = '#c0161f', r = -14, fs = 15) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="${-t.length * fs * .36 - 6}" y="${-fs * .8}" width="${t.length * fs * .72 + 12}" height="${fs * 1.35}" fill="none" stroke="${c}" stroke-width="2.6"/><text x="0" y="${fs * .32}" text-anchor="middle" font-family="Bahnschrift" font-weight="700" font-size="${fs}" fill="${c}">${t}</text></g>`;
+const padlock = (x, y, s, open) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-11 0 V-12 Q-11 -24 0 -24 Q11 -24 11 -12 ${open ? 'V-16' : 'V0'}" stroke="#c9ced6" stroke-width="5" fill="none" ${open ? 'transform="translate(10 -6) rotate(18)"' : ''}/><rect x="-16" y="-2" width="32" height="26" rx="4" fill="#f2b544"/><circle cx="0" cy="9" r="3.5" fill="#5a3c2a"/><rect x="-1.5" y="10" width="3" height="7" fill="#5a3c2a"/></g>`;
+const big = (x, y, t, fs, c = '#fff', anchor = 'middle', w = 700) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Bahnschrift" font-weight="${w}" font-size="${fs}" fill="${c}">${t}</text>`;
+
+const LEAD = {
+  kick: 'Seoul · Tokyo · New York · Markets',
+  head: 'Asian tech stocks tumble after report that OpenAI missed its sales goal',
+  deck: 'Samsung −6.1%, SK Hynix −6.3%, SoftBank −7.0%; Nasdaq-100 futures −2.5%. The WSJ says OpenAI ended November about 20% below its revenue goal.',
+  why: 'Chipmakers riding the AI boom have led this year’s markets.',
+  when: 'Fri 4 Dec · closes ≈06:30 UTC',
+  src: 'WSJ via Reuters · CNBC · Korea Times',
+  sure: 'CONFIRMED', label: 'KOSPI −5.0% · SOFTBANK −7%',
+  region: 'EAST ASIA', field: 'markets', ll: [127, 37.5], pin: 'Seoul',
+  art: (w, h, u) => sky(u, w, h, 'night') + stars(w, h, 30, 4) +
+    `<rect x="14" y="14" width="${w - 28}" height="140" rx="6" fill="#0b1424" stroke="#33445f" stroke-width="2"/>` +
+    chart(24, 54, w - 48, 92, false) +
+    big(26, 38, 'KOSPI', 17, '#9fb4cc', 'start', 600) + big(w - 26, 40, '−5.0%', 30, '#ff5a4f', 'end') +
+    big(26, 66, 'NIKKEI −2.7%', 14, '#ff8a80', 'start', 600) + big(26, 84, 'NASDAQ FUT. −2.5%', 14, '#ff8a80', 'start', 600) +
+    `<polygon points="${w - 70},96 ${w - 40},96 ${w - 55},126" fill="#ff5a4f"/>` +
+    `<rect x="0" y="160" width="${w}" height="${h - 160}" fill="#1b2840"/>` + skyline(w, h, 21, '#22314d', '#f6d55c', 30),
+};
+
+const CARDS = [
+  { kick: 'Mumbai · Rates', head: 'India raises its key rate a surprise half point', deck: 'Repo now 6%; a quarter point was expected.',
+    src: 'RBI · CNBC · Reuters', sure: 'OFFICIAL', label: 'REPO 6.00%', region: 'SOUTH ASIA', field: 'economy', ll: [72.8, 19], pin: 'Mumbai',
+    art: (w, h, u) => sky(u, w, h, 'dawn') + sun(70, 26, 12) + columns(10, 98, 76, 34) + arrowUp(48, 40, .9, '#a5141c') + big(48, 47, '6%', 15) + ground(w, h, 98, '#b9a17a') },
+  { kick: 'Seoul · Courts', head: 'Court cuts ex-president Yoon’s term to 23 years', deck: 'Down from 30, in the drone-flights case.',
+    src: 'High Court · Korea Herald', sure: 'OFFICIAL', label: '30 → 23 YEARS', region: 'EAST ASIA', field: 'courts', ll: [127.0, 37.6], pin: 'Seoul (court)',
+    art: (w, h, u) => sky(u, w, h, 'grey') + columns(10, 100, 76, 40, '#efe6d2', true) + gavel(48, 30, .75) + ground(w, h, 100, '#8c8f86') },
+  { kick: 'Pyongyang · Diplomacy', head: 'Kim Jong Un home after a 4-day China state visit', deck: 'The first such visit in 44 years, KCNA says.',
+    src: 'KCNA · Yonhap · Reuters', sure: 'OFFICIAL', label: 'BACK HOME', region: 'EAST ASIA', field: 'diplomacy', ll: [125.7, 39.0], pin: 'Pyongyang',
+    art: (w, h, u) => sky(u, w, h, 'dawn') + sun(22, 34, 10) + mountains(w, 80, '#8a9a88', '#6f806f') + ground(w, h, 80, '#6d7a55') + train(-2, 70, 3, '#2a5d3b') + flag(56, 12, ['#1f4e9e', '#fff', '#c8102e', '#fff', '#1f4e9e'], 30, 18) },
+  { kick: 'Dnipro · War', head: 'Russian strikes cut power across Ukraine’s Dnipro', deck: 'Kyiv says 44 of 71 drones were shot down.',
+    src: 'Air force · DTEK · France 24', sure: 'OFFICIAL', label: '71 DRONES', region: 'RUSSIA–UKRAINE', field: 'war', ll: [35.0, 48.5], pin: 'Dnipro',
+    art: (w, h, u) => sky(u, w, h, 'night') + stars(w, h, 14, 8) + drone(24, 26, .8, '#c9ced6') + drone(64, 40, .7, '#c9ced6') + drone(44, 14, .6, '#c9ced6') + burst(70, 62, 10) + skyline(w, h - 18, 5, '#1d2738', '#2b3547', 50) + ground(w, h, h - 18, '#1a1f29') },
+  { kick: 'Paris · Moscow', head: 'France summons Russia’s envoy over a forgery', deck: 'UK envoy in Moscow calls the “Macron call” text fake.',
+    src: 'Quai d’Orsay · France 24', sure: 'OFFICIAL', label: 'SUMMONED', region: 'W. EUROPE', field: 'diplomacy', ll: [2.35, 48.85], pin: 'Paris (envoy)',
+    art: (w, h, u) => sky(u, w, h, 'snow') + doc(14, 14, 68, 74) + stamp(48, 54, 'FAKE', '#c0161f', -16, 18) + ground(w, h, 98, '#cfc4ad') },
+  { kick: 'Paris · Security', head: '40 nations meet on Russia’s “shadow fleet”', deck: 'France and the UK host; EU lists ~670 ships.',
+    src: 'France 24 · Euronews', sure: 'CONFIRMED', label: '40 NATIONS', region: 'W. EUROPE', field: 'security', ll: [-1.5, 47.5], pin: 'Paris (talks)',
+    art: (w, h, u) => sky(u, w, h, 'storm') + sea(w, h, 62, '#2b4f6e') + ship(6, 56, 84, '#3a3f47', '#d5d0c4') + `<path d="M10 92 q14 -10 28 0 q14 10 28 0 q14 -10 28 0" stroke="#c9a227" stroke-width="3" fill="none"/>` },
+  { kick: 'Riyadh · War', head: 'Saudis down a Houthi missile over Riyadh again', deck: 'Second day running; no casualties reported.',
+    src: 'Coalition · Al Jazeera · MEE', sure: 'CONFIRMED', label: 'MISSILE DOWNED', region: 'MIDDLE EAST', field: 'war', ll: [46.7, 24.7], pin: 'Riyadh',
+    art: (w, h, u) => sky(u, w, h, 'night') + stars(w, h, 16, 12) + missile(4, 70, 62, 30) + burst(64, 28, 15) + skyline(w, h - 14, 9, '#22314d', '#f6d55c', 46) + ground(w, h, h - 14, '#3a3326') },
+  { kick: 'Sydney · Heat', head: 'Sydney Airport bakes at 41.7°C in a heatwave', deck: 'Near Perth, a bushfire brings an emergency alert.',
+    src: 'BoM · ABC · RNZ', sure: 'CONFIRMED', label: '41.7°C', region: 'OCEANIA', field: 'weather', ll: [151.2, -33.9], pin: 'Sydney',
+    art: (w, h, u) => sky(u, w, h, 'heat') + sun(30, 30, 18, '#fff1a8') + thermo(72, 58, 1) + plane(40, 82, .9, '#fff') + ground(w, h, 98, '#c98b4a') },
+  { kick: 'Australia · Cyber', head: 'Woolworths hack hits 14m customers', deck: 'A court also rules its discounts misled buyers.',
+    src: 'ASX filing · ABC', sure: 'OFFICIAL', label: '14M CUSTOMERS', region: 'OCEANIA', field: 'cyber', ll: [145.0, -37.8], pin: 'Australia',
+    art: (w, h, u) => sky(u, w, h, 'night') + `<rect x="12" y="24" width="72" height="50" rx="4" fill="#0f1c33" stroke="#9fb4cc" stroke-width="2"/>` +
+      [0, 1, 2, 3, 4].map(i => `<text x="18" y="${36 + i * 9}" font-family="Consolas" font-size="7.5" fill="#55e07a">0101 1101 0010</text>`).join('') + padlock(66, 62, .9, true) + `<rect x="4" y="74" width="88" height="6" rx="2" fill="#9fb4cc"/>` },
+  { kick: 'Papua · Unrest', head: 'Police say Papua riots have killed at least 62', deck: '39 of the dead in Wamena; two arrested.',
+    src: 'Police · ABC · Reuters', sure: 'OFFICIAL', label: '62 DEAD', region: 'SE ASIA', field: 'unrest', ll: [138.9, -4.1], pin: 'Wamena',
+    art: (w, h, u) => sky(u, w, h, 'dusk') + mountains(w, 76, '#5e7a5a', '#4b6449') + ground(w, h, 76, '#6d7a55') + house(10, 98, 30) + house(54, 98, 28, '#d8c7a4') + fire(68, 72, .8) + smoke(54, 46, .6, '#555') },
+  { kick: 'Hong Kong · Courts', head: 'Jury convicts 3 of murdering model Abby Choi', deck: 'Her ex-husband and two former in-laws.',
+    src: 'SCMP · The Standard · BBC', sure: 'CONFIRMED', label: '3 GUILTY', region: 'EAST ASIA', field: 'courts', ll: [114.2, 22.3], pin: 'Hong Kong',
+    art: (w, h, u) => sky(u, w, h, 'day') + skyline(w, 70, 31, '#5b6e86', '#e8eef5', 40) + `<rect x="0" y="70" width="${w}" height="${h - 70}" fill="#d9cfb9"/>` + scales(48, 66, 1.1, '#8a6d1c') },
+  { kick: 'Global · Crypto', head: 'Bitcoin slides to its lowest in 2½ years', deck: 'Near $51,500, a day after a 14% plunge.',
+    src: 'CNBC · Investing.com', sure: 'CONFIRMED', label: '≈$51,500', region: 'SPACE/GLOBAL', field: 'markets', ll: null, pin: '',
+    art: (w, h, u) => sky(u, w, h, 'night') + `<circle cx="48" cy="44" r="27" fill="#f2a900"/>` + big(48, 56, '₿', 34, '#fff') + chart(8, 78, 80, 26, false) },
+];
+
+const BRIEFS = [
+  { region: 'RUSSIA–UKRAINE', field: 'war', place: 'Nizhny Novgorod', text: 'drones hit 2 plants, governor says', src: 'France 24', sure: 'OFFICIAL' },
+  { region: 'RUSSIA–UKRAINE', field: 'nuclear', place: 'Sarov', text: '“serious emergency” at nuclear centre', src: 'France 24', sure: 'REPORTED' },
+  { region: 'RUSSIA–UKRAINE', field: 'war', place: 'Black Sea', text: 'Russia says it hit an arms ship', src: 'Russian MoD', sure: 'CLAIM' },
+  { region: 'RUSSIA–UKRAINE', field: 'war', place: 'Kropyvnytskyi', text: 'strike hits businesses, none hurt', src: 'Ukrinform', sure: 'OFFICIAL' },
+  { region: 'MIDDLE EAST', field: 'war', place: 'Hormuz', text: 'IRGC warns navies backing US blockade', src: 'MEE', sure: 'REPORTED' },
+  { region: 'MIDDLE EAST', field: 'shipping', place: 'Gulf of Oman', text: 'Iran-linked ship tests blockade', src: 'MEE', sure: 'REPORTED' },
+  { region: 'MIDDLE EAST', field: 'conflict', place: 'Nablus', text: 'settlers torch cars in Beita', src: 'ToI · MEE', sure: 'CONFIRMED' },
+  { region: 'MIDDLE EAST', field: 'courts', place: 'Israel', text: 'man charged for ramming 5 Arabs', src: 'ToI', sure: 'OFFICIAL' },
+  { region: 'MIDDLE EAST', field: 'diplomacy', place: 'Tehran', text: 'Pakistan’s PM flies in for ECO summit', src: 'Dawn', sure: 'REPORTED' },
+  { region: 'W. EUROPE', field: 'economy', place: 'EU', text: 'EIB poll: 60% hit by energy prices', src: 'Euronews', sure: 'OFFICIAL' },
+  { region: 'SOUTH ASIA', field: 'courts', place: 'New Delhi', text: 'top court backs Adani’s Dharavi deal', src: 'Reuters', sure: 'CONFIRMED' },
+  { region: 'SOUTH ASIA', field: 'wildlife', place: 'Kuno', text: '4 cubs; India has 66 cheetahs', src: 'DD News', sure: 'REPORTED' },
+  { region: 'SOUTH ASIA', field: 'disaster', place: 'Kathmandu', text: 'DNA names 13 flood victims', src: 'Dawn', sure: 'CONFIRMED' },
+  { region: 'SOUTH ASIA', field: 'accident', place: 'Gazipur', text: 'factory boiler blast burns 9', src: 'Daily Star', sure: 'REPORTED' },
+  { region: 'SOUTH ASIA', field: 'health', place: 'Sri Lanka', text: 'state doctors on 24-hour strike', src: 'Ada Derana', sure: 'REPORTED' },
+  { region: 'EAST ASIA', field: 'security', place: 'Japan', text: 'US troops’ late drinking banned', src: 'USFJ', sure: 'OFFICIAL' },
+  { region: 'EAST ASIA', field: 'defence', place: 'Tokyo', text: '¥70tn 5-year defence plan', src: 'Reuters', sure: 'REPORTED' },
+  { region: 'EAST ASIA', field: 'markets', place: 'Shenzhen', text: 'stocks −3%; Hang Seng −1.7%', src: 'B. Upturn', sure: 'REPORTED' },
+  { region: 'SE ASIA', field: 'politics', place: 'Manila', text: 'VP Duterte testifies at her trial', src: 'Reuters · AP', sure: 'CONFIRMED' },
+  { region: 'SE ASIA', field: 'crime', place: 'Bangkok', text: '8 held in baby-surrogacy ring', src: 'Nation', sure: 'REPORTED' },
+  { region: 'SE ASIA', field: 'economy', place: 'Manila', text: 'US signs $126m economic deal', src: 'SCMP', sure: 'REPORTED' },
+  { region: 'OCEANIA', field: 'disaster', place: 'Perth', text: 'Kwinana bushfire emergency', src: 'ABC', sure: 'OFFICIAL' },
+  { region: 'OCEANIA', field: 'sport', place: 'Melbourne', text: 'Niemann leads Australian Open', src: 'Sky Sports', sure: 'REPORTED' },
+  { region: 'N. AMERICA', field: 'markets', place: 'New York', text: 'Nvidia −3% before the bell', src: 'Investing.com', sure: 'REPORTED' },
+  { region: 'N. AMERICA', field: 'sport', place: 'Los Angeles', text: 'Chiefs beat Rams 17–10 (NFL)', src: 'Sky · ESPN', sure: 'CONFIRMED' },
+  { region: 'N. AMERICA', field: 'sport', place: 'NBA', text: 'Dončić 45 as Lakers beat Pelicans', src: 'ESPN', sure: 'REPORTED' },
+  { region: 'SOUTH ASIA', field: 'markets', place: 'Mumbai', text: 'Sensex up ≈0.5% after rate rise', src: 'CNBC', sure: 'CONFIRMED' },
+];
+const CHECK = '<b>Every story above is from Fri 4 Dec 2026.</b> Left out as <b>Thursday 3 Dec</b> news: Kyiv mall strike · Houthi hit on a Saudi naval base · Bitcoin’s 14% crash · Nvidia’s Huang grilled by senators · Ethiopia’s presidential switch · González back in Caracas. <b>Still to come:</b> Gambia votes Sat 5 Dec.';
+
+/* ===================== regions ===================== */
+const REGIONS = [
+  ['N. AMERICA', '#1f4e79'], ['LATIN AM.', '#b4501b'], ['W. EUROPE', '#2a6db0'],
+  ['RUSSIA–UKRAINE', '#5b3a8c'], ['MIDDLE EAST', '#b07a12'], ['AFRICA', '#2a7a3b'],
+  ['SOUTH ASIA', '#b0245a'], ['EAST ASIA', '#a5141c'], ['SE ASIA', '#1b7d7d'],
+  ['OCEANIA', '#3b5f2a'], ['SPACE/GLOBAL', '#4a4f57'],
+];
+const RC = Object.fromEntries(REGIONS.map(([n, c]) => [n, c]));
+
+/* ===================== drawing kit (SVG) ===================== */
+const W = 300, H = 202; // lead art; cards use 96x119 with the same kit scaled
+function rnd(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+const P = {
+  dawn: ['#f6c48a', '#f3e2c3'], day: ['#9fd0ee', '#e6f2f8'], dusk: ['#e8875a', '#f6d3a3'],
+  night: ['#0f1c33', '#2b3f66'], storm: ['#5b6675', '#9aa3ad'], heat: ['#f08a2c', '#f9d27a'],
+  grey: ['#aab4bf', '#dde2e6'], snow: ['#c9d8e6', '#f1f5f9'],
+};
+function sky(id, w, h, pal) {
+  const [a, b] = P[pal] || P.day;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>` +
+    `<rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+}
+function sun(x, y, r, c = '#f6d55c') { return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".95"/>`; }
+function moon(x, y, r) { return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f4ead2"/><circle cx="${x + r * .45}" cy="${y - r * .3}" r="${r}" fill="#1a2a48"/>`; }
+function stars(w, h, n, seed = 3) { const r = rnd(seed); let s = ''; for (let i = 0; i < n; i++) s += `<circle cx="${(r() * w).toFixed(1)}" cy="${(r() * h * .5).toFixed(1)}" r="${(r() * 1.1 + .3).toFixed(1)}" fill="#fff" opacity=".8"/>`; return s; }
+function ground(w, h, y, c = '#7d8b5a') { return `<rect x="0" y="${y}" width="${w}" height="${h - y}" fill="${c}"/>`; }
+function sea(w, h, y, c = '#2d6f9e') {
+  let s = `<rect x="0" y="${y}" width="${w}" height="${h - y}" fill="${c}"/>`;
+  for (let i = 0; i < 5; i++) { const yy = y + 6 + i * ((h - y) / 5); s += `<path d="M0 ${yy} Q ${w / 8} ${yy - 3} ${w / 4} ${yy} T ${w / 2} ${yy} T ${w * .75} ${yy} T ${w} ${yy}" stroke="#fff" stroke-opacity=".25" fill="none" stroke-width="1.2"/>`; }
+  return s;
+}
+function skyline(w, base, seed = 7, col = '#3a4657', lit = '#f6d55c', hmax = 70) {
+  const r = rnd(seed); let x = 0, s = '';
+  while (x < w) {
+    const bw = 14 + r() * 22, bh = 20 + r() * hmax; s += `<rect x="${x.toFixed(1)}" y="${(base - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>`;
+    for (let yy = base - bh + 5; yy < base - 5; yy += 8) for (let xx = x + 3; xx < x + bw - 4; xx += 6) if (r() > .45) s += `<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="2.6" height="3.4" fill="${lit}" opacity=".85"/>`;
+    x += bw + 2;
+  }
+  return s;
+}
+function flag(x, y, cols, w = 30, h = 20, vertical = false) {
+  let s = `<rect x="${x - 2}" y="${y}" width="2" height="${h * 2.6}" fill="#4a4f57"/>`;
+  const n = cols.length;
+  cols.forEach((c, i) => {
+    s += vertical ? `<rect x="${x + i * w / n}" y="${y}" width="${w / n + .3}" height="${h}" fill="${c}"/>`
+      : `<rect x="${x}" y="${y + i * h / n}" width="${w}" height="${h / n + .3}" fill="${c}"/>`;
+  });
+  return s + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#0003"/>`;
+}
+function columns(x, base, w, h, c = '#efe6d2', dome = false) {
+  let s = `<rect x="${x}" y="${base - h}" width="${w}" height="${h}" fill="${c}"/>`;
+  s += `<polygon points="${x - 6},${base - h} ${x + w / 2},${base - h - h * .35} ${x + w + 6},${base - h}" fill="${c}" stroke="#0002"/>`;
+  for (let i = 0; i < 7; i++) s += `<rect x="${x + 5 + i * (w - 12) / 6}" y="${base - h + 5}" width="4" height="${h - 9}" fill="#d4c7ab"/>`;
+  s += `<rect x="${x - 6}" y="${base - 5}" width="${w + 12}" height="5" fill="#cbbd9e"/>`;
+  if (dome) s += `<ellipse cx="${x + w / 2}" cy="${base - h - h * .35}" rx="${w * .2}" ry="${w * .16}" fill="${c}" stroke="#0002"/>`;
+  return s;
+}
+function people(x, base, n, seed = 5, cols = ['#2b3540', '#5b3a8c', '#a5141c', '#1f4e79', '#3b5f2a']) {
+  const r = rnd(seed); let s = '';
+  for (let i = 0; i < n; i++) { const xx = x + i * 9 + r() * 3, hh = 15 + r() * 5, c = cols[Math.floor(r() * cols.length)];
+    s += `<circle cx="${xx}" cy="${base - hh - 3}" r="3.4" fill="#5a3c2a"/><rect x="${xx - 3.6}" y="${base - hh}" width="7.2" height="${hh}" rx="2.5" fill="${c}"/>`; }
+  return s;
+}
+function candle(x, base) { return `<rect x="${x - 2}" y="${base - 12}" width="4" height="12" fill="#f4ead2"/><ellipse cx="${x}" cy="${base - 15}" rx="2" ry="3.4" fill="#f6a623"/>`; }
+function fire(x, base, s = 1) {
+  return `<g transform="translate(${x} ${base}) scale(${s})"><path d="M-14 0 Q-16 -18 -6 -26 Q-6 -14 0 -12 Q2 -30 10 -36 Q8 -18 16 -12 Q18 -4 14 0 Z" fill="#f05a28"/>` +
+    `<path d="M-7 0 Q-8 -10 -2 -15 Q0 -8 3 -8 Q5 -18 9 -20 Q9 -8 10 0 Z" fill="#f6c34a"/></g>`;
+}
+function smoke(x, y, s = 1, c = '#4d4d4d') { return `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" opacity=".75"><circle cx="0" cy="0" r="10"/><circle cx="10" cy="-10" r="12"/><circle cx="24" cy="-18" r="14"/><circle cx="40" cy="-24" r="15"/></g>`; }
+function burst(x, y, r = 14, c = '#f6a623') {
+  let pts = ''; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, rr = i % 2 ? r * .45 : r; pts += `${(x + rr * Math.cos(a)).toFixed(1)},${(y + rr * Math.sin(a)).toFixed(1)} `; }
+  return `<polygon points="${pts}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#fff3c4"/>`;
+}
+function ship(x, y, w = 110, c = '#7a2b22', deck = '#e9e2d0') {
+  return `<path d="M${x} ${y} L${x + w} ${y} L${x + w - 10} ${y + 16} L${x + 8} ${y + 16} Z" fill="${c}"/>` +
+    `<rect x="${x + w * .7}" y="${y - 18}" width="${w * .18}" height="18" fill="${deck}"/><rect x="${x + w * .75}" y="${y - 27}" width="5" height="9" fill="#333"/>` +
+    `<rect x="${x + 10}" y="${y - 6}" width="${w * .55}" height="6" fill="#9a4a33"/>`;
+}
+function missile(x1, y1, x2, y2, c = '#e8e8e8') {
+  return `<path d="M${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.min(y1, y2) - 30} ${x2} ${y2}" stroke="${c}" stroke-width="2" fill="none" stroke-dasharray="4 3" opacity=".9"/>` +
+    `<circle cx="${x2}" cy="${y2}" r="3" fill="#ff7b39"/>`;
+}
+function drone(x, y, s = 1, c = '#2b2f36') { return `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-14 0 L14 0 L0 -5 Z"/><path d="M-4 0 L-16 6 L-2 2 Z"/><path d="M4 0 L16 6 L2 2 Z"/></g>`; }
+function plane(x, y, s = 1, c = '#f4f4f4') { return `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><ellipse cx="0" cy="0" rx="20" ry="3.5"/><path d="M-3 0 L-12 -14 L-6 -14 L6 0 Z"/><path d="M-3 0 L-12 14 L-6 14 L6 0 Z"/><path d="M-18 0 L-22 -7 L-19 -7 L-14 0 Z"/></g>`; }
+function rocket(x, base, h = 70) {
+  return `<rect x="${x - 6}" y="${base - h}" width="12" height="${h * .8}" fill="#f1f1f1"/><path d="M${x - 6} ${base - h} L${x} ${base - h - 14} L${x + 6} ${base - h} Z" fill="#c43a2e"/>` +
+    `<path d="M${x - 6} ${base - h * .3} L${x - 12} ${base - h * .12} L${x - 6} ${base - h * .2} Z" fill="#555"/><path d="M${x + 6} ${base - h * .3} L${x + 12} ${base - h * .12} L${x + 6} ${base - h * .2} Z" fill="#555"/>` +
+    `<path d="M${x - 6} ${base - h * .2} Q${x} ${base + 6} ${x + 6} ${base - h * .2} Z" fill="#f6a623"/>` + smoke(x - 22, base + 4, .8, '#ddd');
+}
+function train(x, y, cars = 4, c = '#2a6b3b') {
+  let s = ''; for (let i = 0; i < cars; i++) { s += `<rect x="${x + i * 46}" y="${y}" width="42" height="18" rx="3" fill="${c}"/>`; for (let j = 0; j < 4; j++) s += `<rect x="${x + i * 46 + 4 + j * 9}" y="${y + 4}" width="6" height="6" fill="#f6d55c"/>`; }
+  return s + `<rect x="${x - 4}" y="${y + 19}" width="${cars * 46 + 4}" height="2" fill="#333"/>`;
+}
+function gavel(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s}) rotate(-30)"><rect x="-18" y="-8" width="36" height="16" rx="3" fill="#6b3f22"/><rect x="-3" y="8" width="6" height="34" fill="#8b5a33"/></g><rect x="${x - 26 * s}" y="${y + 34 * s}" width="${52 * s}" height="${8 * s}" rx="2" fill="#6b3f22"/>`; }
+function scales(x, y, s = 1, c = '#c9a227') { return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${c}" stroke-width="2.4" fill="none"><path d="M0 -26 L0 22 M-24 -18 L24 -18 M-14 26 L14 26"/><path d="M-24 -18 L-32 0 L-16 0 Z M24 -18 L16 0 L32 0 Z" fill="${c}" fill-opacity=".35"/></g>`; }
+function ballot(x, base, c = '#1f4e79') { return `<rect x="${x}" y="${base - 28}" width="40" height="28" fill="${c}"/><rect x="${x + 12}" y="${base - 30}" width="16" height="3" fill="#111"/><rect x="${x + 14}" y="${base - 44}" width="12" height="16" fill="#fff" stroke="#999"/><path d="M${x + 16} ${base - 36} l3 3 l5 -6" stroke="#2a7a3b" stroke-width="2" fill="none"/>`; }
+function chart(x, y, w, h, up = true, c = up ? '#2a9a4b' : '#d0342c') {
+  const r = rnd(up ? 11 : 13); let pts = [], v = up ? h * .8 : h * .2;
+  for (let i = 0; i <= 10; i++) { v += (up ? -1 : 1) * (h * .07) + (r() - .5) * h * .18; v = Math.max(2, Math.min(h - 2, v)); pts.push(`${(x + i * w / 10).toFixed(1)},${(y + v).toFixed(1)}`); }
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0f1c33" opacity=".85"/>` +
+    [1, 2, 3].map(i => `<line x1="${x}" x2="${x + w}" y1="${y + i * h / 4}" y2="${y + i * h / 4}" stroke="#fff" stroke-opacity=".12"/>`).join('') +
+    `<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="3"/>`;
+}
+function cross(x, y, s = 1, c = '#d0342c') { return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-14" width="28" height="28" rx="4" fill="#fff"/><rect x="-4" y="-11" width="8" height="22" fill="${c}"/><rect x="-11" y="-4" width="22" height="8" fill="${c}"/></g>`; }
+function mountains(w, base, c1 = '#7d8f9e', c2 = '#5e7080', snow = false) {
+  return `<polygon points="0,${base} ${w * .2},${base - 50} ${w * .38},${base} " fill="${c2}"/><polygon points="${w * .22},${base} ${w * .5},${base - 70} ${w * .8},${base}" fill="${c1}"/><polygon points="${w * .6},${base} ${w * .82},${base - 46} ${w},${base}" fill="${c2}"/>` +
+    (snow ? `<polygon points="${w * .44},${base - 56} ${w * .5},${base - 70} ${w * .56},${base - 56}" fill="#fff"/>` : '');
+}
+function rain(w, h, n = 40, seed = 9) { const r = rnd(seed); let s = ''; for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h; s += `<line x1="${x}" y1="${y}" x2="${x - 3}" y2="${y + 9}" stroke="#dfe9f3" stroke-opacity=".7" stroke-width="1.2"/>`; } return s; }
+function house(x, base, w = 34, c = '#e7d6b5', roof = '#9a4a33') { return `<rect x="${x}" y="${base - w * .7}" width="${w}" height="${w * .7}" fill="${c}"/><polygon points="${x - 3},${base - w * .7} ${x + w / 2},${base - w * 1.1} ${x + w + 3},${base - w * .7}" fill="${roof}"/><rect x="${x + w * .4}" y="${base - w * .35}" width="${w * .2}" height="${w * .35}" fill="#5a3c2a"/>`; }
+function pitch(w, h, c = '#3f8f3f') { let s = `<rect width="${w}" height="${h}" fill="${c}"/>`; for (let i = 0; i < 6; i++) s += `<rect x="${i * w / 6}" y="0" width="${w / 12}" height="${h}" fill="#fff" opacity=".06"/>`; return s + `<circle cx="${w / 2}" cy="${h / 2}" r="${h * .22}" stroke="#fff" stroke-opacity=".7" fill="none" stroke-width="2"/><line x1="${w / 2}" x2="${w / 2}" y1="0" y2="${h}" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>`; }
+function ball(x, y, r = 8) { return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#222"/><polygon points="${x},${y - r * .45} ${x + r * .43},${y - r * .14} ${x + r * .27},${y + r * .36} ${x - r * .27},${y + r * .36} ${x - r * .43},${y - r * .14}" fill="#222"/>`; }
+function chess(x, y, sz = 8, n = 6) { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += `<rect x="${x + i * sz}" y="${y + j * sz}" width="${sz}" height="${sz}" fill="${(i + j) % 2 ? '#6b4a2b' : '#ecd9b6'}"/>`; return s; }
+function king(x, base, c = '#f4f0e6', s = 1) { return `<g transform="translate(${x} ${base}) scale(${s})" fill="${c}" stroke="#222" stroke-width="1"><rect x="-10" y="-6" width="20" height="6"/><path d="M-7 -6 L-5 -26 L5 -26 L7 -6 Z"/><circle cx="0" cy="-30" r="5"/><rect x="-1.5" y="-42" width="3" height="9"/><rect x="-4.5" y="-39" width="9" height="3"/></g>`; }
+function thermo(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="-40" width="12" height="44" rx="6" fill="#fff" stroke="#333"/><circle cx="0" cy="10" r="10" fill="#d0342c" stroke="#333"/><rect x="-3" y="-30" width="6" height="36" fill="#d0342c"/></g>`; }
+function wave(w, base, c = '#3b78a8') { return `<path d="M0 ${base} Q ${w * .15} ${base - 20} ${w * .3} ${base} T ${w * .6} ${base} T ${w * .9} ${base} L ${w} ${base} L ${w} ${base + 60} L 0 ${base + 60} Z" fill="${c}" opacity=".85"/>`; }
+function podium(x, base, c = '#14202e') { return `<rect x="${x}" y="${base - 34}" width="34" height="34" fill="${c}"/><rect x="${x - 4}" y="${base - 38}" width="42" height="5" fill="#5a3c2a"/><rect x="${x + 14}" y="${base - 48}" width="2" height="10" fill="#333"/><circle cx="${x + 15}" cy="${base - 50}" r="3" fill="#333"/>`; }
+function person(x, base, c = '#14202e', s = 1) { return `<g transform="translate(${x} ${base}) scale(${s})"><circle cx="0" cy="-34" r="7" fill="#c68b59"/><path d="M-11 0 L-11 -20 Q-11 -27 0 -27 Q11 -27 11 -20 L11 0 Z" fill="${c}"/></g>`; }
+function bars(x, base, vals, cols, bw = 16, scale = 1) { return vals.map((v, i) => `<rect x="${x + i * (bw + 5)}" y="${base - v * scale}" width="${bw}" height="${v * scale}" fill="${cols[i % cols.length]}"/>`).join(''); }
+function globe(x, y, r) { return `<circle cx="${x}" cy="${y}" r="${r}" fill="#2d6f9e"/><path d="M${x - r * .6} ${y - r * .3} q ${r * .3} ${-r * .4} ${r * .6} ${-r * .1} q ${r * .2} ${r * .3} -${r * .1} ${r * .5} z M${x + r * .1} ${y + r * .1} q ${r * .4} ${-r * .1} ${r * .5} ${r * .3} q -${r * .2} ${r * .4} -${r * .5} ${r * .2} z" fill="#6fa35a"/>`; }
+
+/* A scene is a function (w, h, uid) -> svg inner markup. Stories name one in data. */
+function svg(w, h, inner) { return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+
+/* ===================== layout ===================== */
+const $ = (id) => document.getElementById(id);
+function esc(s) { return String(s); }
+function uniqueRegions() { const all = [LEAD, ...CARDS, ...BRIEFS].filter(Boolean).map(s => s.region); const c = {}; all.forEach(r => c[r] = (c[r] || 0) + 1); return c; }
+function fields() { return new Set([LEAD, ...CARDS, ...BRIEFS].filter(Boolean).map(s => s.field)).size; }
+
+function build() {
+  const total = (LEAD ? 1 : 0) + CARDS.length + BRIEFS.length;
+  const rc = uniqueRegions();
+  $('strip').innerHTML = `<span>THE WORLD IN ONE DAY</span><span><b>${total} STORIES · ${Object.keys(rc).length} REGIONS · ${fields()} FIELDS</b> · EVERY ONE HAPPENED OR WAS FIRST REPORTED ON ${DAY.short.replace('FRI', 'FRIDAY')}, UTC</span>`;
+  $('date').textContent = DAY.name;
+  $('summary').textContent = SUMMARY;
+  $('nums').innerHTML = NUMS.map(([v, k]) => `<div class="num"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
+  $('utc').innerHTML = `<span class="lab">${DAY.word.toUpperCase()} IN UTC</span>` + UTC.map(([t, e]) => `<span><span class="t">${t}</span>${e}</span>`).join('');
+  $('chips').innerHTML = REGIONS.filter(([n]) => rc[n]).map(([n, c]) => `<div class="chip" style="background:${c}">${n} ${rc[n]}</div>`).join('');
+
+  if (LEAD) {
+    $('leadbox').innerHTML = `<div class="art">${svg(300, 192, LEAD.art(300, 192, 'L'))}<div class="n">1</div><span class="badge ${LEAD.sure}">${LEAD.sure}</span><div class="lab">${LEAD.label}</div></div>` +
+      `<div class="txt"><div class="kick">${LEAD.kick}</div><h1>${LEAD.head}</h1><div class="deck">${LEAD.deck}</div>` +
+      `<div class="why"><b>WHY IT MATTERS</b>${LEAD.why}</div><div class="src"><span class="when">${LEAD.when}</span>${LEAD.src}</div></div>`;
+  }
+  CARDS.forEach((c, i) => {
+    const d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = `<div class="art">${svg(90, 122, c.art(90, 122, 'c' + i))}<div class="n">${i + 2}</div><div class="lab">${c.label}</div></div>` +
+      `<div class="txt" style="position:relative"><div class="kick" style="color:${RC[c.region] || '#a5141c'}">${c.kick}</div><h2>${c.head}</h2><div class="deck">${c.deck}</div>` +
+      `<div class="src"><span class="badge ${c.sure}">${c.sure}</span> ${c.src}</div></div>`;
+    $('cards').appendChild(d);
+  });
+  const start = CARDS.length + 2;
+  document.querySelector('#also .ah b').textContent = `ALSO ON ${DAY.word.toUpperCase()} 4 DECEMBER`;
+  document.querySelector('#also .ah span').textContent = `${BRIEFS.length} more stories (${start}–${start + BRIEFS.length - 1}), each with its source`;
+  $('briefs').innerHTML = BRIEFS.map((b, i) => `<div class="br"><span class="no" style="background:${RC[b.region] || '#4a4f57'}">${start + i}</span>` +
+    `<span class="pl">${b.place}</span><span>${b.text}</span>${b.sure && b.sure !== 'CONFIRMED' && b.sure !== 'OFFICIAL' ? `<span class="badge ${b.sure}">${b.sure}</span>` : ''}<span class="so">${b.src}</span></div>`).join('');
+  $('check').innerHTML = `<span class="tag">DATE CHECK</span>${CHECK}`;
+  $('foot').innerHTML = `<span class="badge OFFICIAL">OFFICIAL</span> an authority's own word or count <span class="badge CONFIRMED">CONFIRMED</span> two or more outlets <span class="badge REPORTED">REPORTED</span> one outlet <span class="badge CLAIM">CLAIM</span> one side's word, unverified <span class="r">Scenes are drawings, not photos · times UTC</span>`;
+  drawMap();
+}
+
+/* equirectangular world map from a tiny hand-made outline set */
+const LAND = [
+  // rough continents as lon/lat polygons
+  [[-168, 66], [-140, 70], [-95, 72], [-62, 60], [-55, 50], [-80, 25], [-97, 18], [-105, 22], [-118, 33], [-125, 48], [-140, 60], [-165, 60]],
+  [[-80, 10], [-60, 10], [-35, -6], [-40, -22], [-58, -38], [-70, -54], [-75, -45], [-72, -18], [-81, -5]],
+  [[-10, 36], [-5, 44], [-10, 52], [5, 58], [12, 55], [28, 60], [30, 70], [60, 70], [100, 76], [140, 72], [180, 68], [160, 58], [140, 50], [125, 38], [120, 22], [108, 10], [100, 14], [92, 22], [80, 8], [72, 20], [58, 25], [48, 30], [35, 36], [28, 40], [20, 38], [12, 44], [3, 42]],
+  [[-17, 21], [-10, 35], [10, 37], [32, 31], [43, 12], [51, 11], [40, -15], [32, -28], [18, -34], [12, -16], [9, 4], [-8, 5]],
+  [[34, 30], [44, 30], [56, 25], [59, 22], [52, 16], [43, 13], [39, 21]],
+  [[114, -22], [122, -18], [136, -12], [146, -18], [153, -28], [145, -38], [131, -32], [115, -34]],
+  [[95, 5], [105, -6], [120, -9], [140, -6], [150, -10], [132, -2], [118, 5], [102, 2]],
+  [[130, 31], [140, 35], [142, 43], [136, 37]],
+  [[167, -46], [174, -41], [178, -37], [172, -34]],
+  [[-5, 50], [1, 51], [-3, 58], [-6, 55]],
+  [[-50, 60], [-20, 70], [-30, 83], [-60, 80]],
+  [[44, -14], [50, -16], [47, -25], [44, -22]],
+];
+function drawMap() {
+  const w = 312, h = 122, x0 = -170, x1 = 180, y0 = 78, y1 = -50;
+  const px = (lon) => ((lon - x0) / (x1 - x0)) * w, py = (lat) => ((y0 - lat) / (y0 - y1)) * h;
+  let s = `<rect width="${w}" height="${h}" fill="#d9e8f0"/>`;
+  LAND.forEach(poly => { s += `<polygon points="${poly.map(([a, b]) => px(a).toFixed(1) + ',' + py(b).toFixed(1)).join(' ')}" fill="#e9dfc6" stroke="#b9a984" stroke-width=".8"/>`; });
+  const pins = [LEAD, ...CARDS].filter(Boolean).map((s, i) => ({ ...s, n: i + 1 })).filter(s => s.ll);
+  pins.forEach(p => { const X = px(p.ll[0]), Y = py(p.ll[1]); s += `<circle cx="${X}" cy="${Y}" r="7" fill="#a5141c" stroke="#fff" stroke-width="1.3"/><text x="${X}" y="${Y + 3.6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Bahnschrift">${p.n}</text>`; });
+  $('map').innerHTML = `<div class="mh">WHERE IT HAPPENED <span>pins = story numbers</span></div>${svg(w, h, s)}` +
+    `<div class="key">${pins.map(p => `<span><i>${p.n}</i>${p.pin}</span>`).join('')}</div>`;
+}
+
+build();
+</script>
+</body>
+</html>
