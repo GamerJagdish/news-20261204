@@ -57,7 +57,7 @@
   #map { background: #fffdf7; border: 1px solid #c9bda4; padding: 4px 6px; position: relative; }
   #map .mh { display: flex; justify-content: space-between; font: 700 11.5px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #a5141c; letter-spacing: .5px; }
   #map .mh span { color: #6b6253; font-weight: 600; letter-spacing: 0; }
-  #map .key { font: 600 10.5px/12.5px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #26303b;
+  #map .key { font: 600 10.5px/12px 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; color: #26303b;
     display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2px; }
   #map .key i { font-style: normal; color: #a5141c; font-weight: 700; margin-right: 2px; }
 
@@ -125,14 +125,14 @@
 <script>
 /* ===================== the day's data ===================== */
 const DAY = { name: 'Friday 4 December 2026', short: 'FRI 4 DEC 2026', word: 'Friday' };
-const SUMMARY = 'AI sell-off sinks Asian stocks · India raises rates half a point · Yoon’s sentence cut to 23 years';
+const SUMMARY = 'AI sell-off sinks Asian stocks · US F-16 shot down over Hormuz · India raises rates half a point';
 const NUMS = [
   ['−5.0%', 'Kospi close, Seoul · story 1'],
   ['6.00%', 'India’s repo rate, up 0.5 pt · 2'],
   ['23 years', 'Yoon’s cut sentence · 3'],
   ['62 dead', 'Papua riots, police toll · 11'],
   ['41.7°C', 'Sydney Airport heat · 9'],
-  ['14 million', 'Woolworths customer records · 10'],
+  ['26 dead', 'Fujian tunnel truck fire · 12'],
 ];
 const UTC = [
   ['≈03:00', 'Sydney passes 41°C'],
@@ -155,7 +155,7 @@ const LEAD = {
   kick: 'Seoul · Tokyo · New York · Markets',
   head: 'Asian tech stocks tumble after report that OpenAI missed its sales goal',
   deck: 'Samsung −6.1%, SK Hynix −6.3%, SoftBank −7.0%; Nasdaq-100 futures −2.5%. The WSJ says OpenAI ended November about 20% below its revenue goal.',
-  why: 'Chipmakers riding the AI boom have led this year’s markets.',
+  why: 'AI chipmakers have led this year’s markets.',
   when: 'Fri 4 Dec · closes ≈06:30 UTC',
   src: 'WSJ via Reuters · CNBC · Korea Times',
   sure: 'CONFIRMED', label: 'KOSPI −5.0% · SOFTBANK −7%',
@@ -180,14 +180,15 @@ const CARDS = [
     src: 'KCNA · Yonhap · Reuters', sure: 'OFFICIAL', label: 'BACK HOME', region: 'EAST ASIA', field: 'diplomacy', ll: [125.7, 39.0], pin: 'Pyongyang',
     art: (w, h, u) => sky(u, w, h, 'dawn') + sun(22, 34, 10) + mountains(w, 80, '#8a9a88', '#6f806f') + ground(w, h, 80, '#6d7a55') + train(-2, 70, 3, '#2a5d3b') + flag(56, 12, ['#1f4e9e', '#fff', '#c8102e', '#fff', '#1f4e9e'], 30, 18) },
   { kick: 'Dnipro · War', head: 'Russian strikes cut power across Ukraine’s Dnipro', deck: 'Kyiv says 44 of 71 drones were shot down.',
-    src: 'Air force · DTEK · France 24', sure: 'OFFICIAL', label: '71 DRONES', region: 'RUSSIA–UKRAINE', field: 'war', ll: [35.0, 48.5], pin: 'Dnipro',
+    src: 'Air force · DTEK · France 24', sure: 'OFFICIAL', label: '71 DRONES', region: 'RUSSIA–UKR.', field: 'war', ll: [35.0, 48.5], pin: 'Dnipro',
     art: (w, h, u) => sky(u, w, h, 'night') + stars(w, h, 14, 8) + drone(24, 26, .8, '#c9ced6') + drone(64, 40, .7, '#c9ced6') + drone(44, 14, .6, '#c9ced6') + burst(70, 62, 10) + skyline(w, h - 18, 5, '#1d2738', '#2b3547', 50) + ground(w, h, h - 18, '#1a1f29') },
   { kick: 'Paris · Moscow', head: 'France summons Russia’s envoy over a forgery', deck: 'UK envoy in Moscow calls the “Macron call” text fake.',
     src: 'Quai d’Orsay · France 24', sure: 'OFFICIAL', label: 'SUMMONED', region: 'W. EUROPE', field: 'diplomacy', ll: [2.35, 48.85], pin: 'Paris (envoy)',
     art: (w, h, u) => sky(u, w, h, 'snow') + doc(14, 14, 68, 74) + stamp(48, 54, 'FAKE', '#c0161f', -16, 18) + ground(w, h, 98, '#cfc4ad') },
-  { kick: 'Paris · Security', head: '40 nations meet on Russia’s “shadow fleet”', deck: 'France and the UK host; EU lists ~670 ships.',
-    src: 'France 24 · Euronews', sure: 'CONFIRMED', label: '40 NATIONS', region: 'W. EUROPE', field: 'security', ll: [-1.5, 47.5], pin: 'Paris (talks)',
-    art: (w, h, u) => sky(u, w, h, 'storm') + sea(w, h, 62, '#2b4f6e') + ship(6, 56, 84, '#3a3f47', '#d5d0c4') + `<path d="M10 92 q14 -10 28 0 q14 10 28 0 q14 -10 28 0" stroke="#c9a227" stroke-width="3" fill="none"/>` },
+  { kick: 'Sarov, Russia · Nuclear', head: 'Accident at Russian nuclear weapons lab kills five', deck: 'Officials had said there was “no threat”.',
+    src: 'NBC News · France 24', sure: 'REPORTED', label: '5 KILLED', region: 'RUSSIA–UKR.', field: 'nuclear', ll: [43.3, 54.9], pin: 'Sarov',
+    art: (w, h, u) => sky(u, w, h, 'grey') + `<rect x="8" y="50" width="74" height="48" fill="#8f98a3"/><rect x="58" y="22" width="12" height="30" fill="#7a838e"/>` + smoke(60, 18, .55, '#5b5b5b') +
+      `<polygon points="45,58 62,88 28,88" fill="#f2c230" stroke="#222" stroke-width="2"/>` + big(45, 85, '!', 22, '#222') + ground(w, h, 98, '#7d7f78') },
   { kick: 'Riyadh · War', head: 'Saudis down a Houthi missile over Riyadh again', deck: 'Second day running; no casualties reported.',
     src: 'Coalition · Al Jazeera · MEE', sure: 'CONFIRMED', label: 'MISSILE DOWNED', region: 'MIDDLE EAST', field: 'war', ll: [46.7, 24.7], pin: 'Riyadh',
     art: (w, h, u) => sky(u, w, h, 'night') + stars(w, h, 16, 12) + missile(4, 70, 62, 30) + burst(64, 28, 15) + skyline(w, h - 14, 9, '#22314d', '#f6d55c', 46) + ground(w, h, h - 14, '#3a3326') },
@@ -198,54 +199,56 @@ const CARDS = [
     src: 'ASX filing · ABC', sure: 'OFFICIAL', label: '14M CUSTOMERS', region: 'OCEANIA', field: 'cyber', ll: [145.0, -37.8], pin: 'Australia',
     art: (w, h, u) => sky(u, w, h, 'night') + `<rect x="12" y="24" width="72" height="50" rx="4" fill="#0f1c33" stroke="#9fb4cc" stroke-width="2"/>` +
       [0, 1, 2, 3, 4].map(i => `<text x="18" y="${36 + i * 9}" font-family="Consolas" font-size="7.5" fill="#55e07a">0101 1101 0010</text>`).join('') + padlock(66, 62, .9, true) + `<rect x="4" y="74" width="88" height="6" rx="2" fill="#9fb4cc"/>` },
-  { kick: 'Papua · Unrest', head: 'Police say Papua riots have killed at least 62', deck: '39 of the dead in Wamena; two arrested.',
-    src: 'Police · ABC · Reuters', sure: 'OFFICIAL', label: '62 DEAD', region: 'SE ASIA', field: 'unrest', ll: [138.9, -4.1], pin: 'Wamena',
+  { kick: 'Papua · Unrest', head: 'Police say Papua riots have killed at least 62', deck: '69 more injured in Jayapura and Paniai.',
+    src: 'Police · ABC · Reuters', sure: 'OFFICIAL', label: '62 DEAD', region: 'SE ASIA', field: 'unrest', ll: [138.9, -4.1], pin: 'Papua',
     art: (w, h, u) => sky(u, w, h, 'dusk') + mountains(w, 76, '#5e7a5a', '#4b6449') + ground(w, h, 76, '#6d7a55') + house(10, 98, 30) + house(54, 98, 28, '#d8c7a4') + fire(68, 72, .8) + smoke(54, 46, .6, '#555') },
-  { kick: 'Hong Kong · Courts', head: 'Jury convicts 3 of murdering model Abby Choi', deck: 'Her ex-husband and two former in-laws.',
-    src: 'SCMP · The Standard · BBC', sure: 'CONFIRMED', label: '3 GUILTY', region: 'EAST ASIA', field: 'courts', ll: [114.2, 22.3], pin: 'Hong Kong',
-    art: (w, h, u) => sky(u, w, h, 'day') + skyline(w, 70, 31, '#5b6e86', '#e8eef5', 40) + `<rect x="0" y="70" width="${w}" height="${h - 70}" fill="#d9cfb9"/>` + scales(48, 66, 1.1, '#8a6d1c') },
-  { kick: 'Global · Crypto', head: 'Bitcoin slides to its lowest in 2½ years', deck: 'Near $51,500, a day after a 14% plunge.',
-    src: 'CNBC · Investing.com', sure: 'CONFIRMED', label: '≈$51,500', region: 'SPACE/GLOBAL', field: 'markets', ll: null, pin: '',
-    art: (w, h, u) => sky(u, w, h, 'night') + `<circle cx="48" cy="44" r="27" fill="#f2a900"/>` + big(48, 56, '₿', 34, '#fff') + chart(8, 78, 80, 26, false) },
+  { kick: 'Fujian, China · Disaster', head: 'Truck fire in a motorway tunnel kills 26', deck: 'Ten in hospital; police detain five, incl. the driver.',
+    src: 'AFP', sure: 'REPORTED', label: '26 DEAD', region: 'EAST ASIA', field: 'disaster', ll: [118.3, 26.1], pin: 'Fujian',
+    art: (w, h, u) => sky(u, w, h, 'dusk') + `<rect x="0" y="22" width="${w}" height="80" fill="#6f7a63"/><path d="M14 102 V62 Q45 24 76 62 V102 Z" fill="#1b1b1f"/>` +
+      `<rect x="28" y="80" width="34" height="14" fill="#c9ced6"/>` + fire(45, 82, .75) + smoke(30, 52, .5, '#3d3d3d') + `<rect x="0" y="100" width="${w}" height="${h - 100}" fill="#55585e"/>` },
+  { kick: 'Strait of Hormuz · War', head: 'US F-16 is shot down over the Strait of Hormuz', deck: 'The pilot is rescued by a drone boat.',
+    src: 'BBC · CBS News', sure: 'CONFIRMED', label: 'F-16 DOWN', region: 'MIDDLE EAST', field: 'war', ll: [56.3, 26.6], pin: 'Hormuz',
+    art: (w, h, u) => sky(u, w, h, 'dusk') + sea(w, h, 74, '#2d5f86') + smoke(20, 30, .5, '#4d4d4d') + `<g transform="rotate(32 52 44)">` + plane(52, 44, 1.1, '#cfd5dc') + `</g>` + burst(40, 34, 8, '#f6a623') +
+      `<path d="M58 92 L80 92 L76 98 L60 98 Z" fill="#e9e2d0"/>` + `<circle cx="66" cy="86" r="3" fill="#f2b544"/>` },
 ];
 
 const BRIEFS = [
-  { region: 'RUSSIA–UKRAINE', field: 'war', place: 'Nizhny Novgorod', text: 'drones hit 2 plants, governor says', src: 'France 24', sure: 'OFFICIAL' },
-  { region: 'RUSSIA–UKRAINE', field: 'nuclear', place: 'Sarov', text: '“serious emergency” at nuclear centre', src: 'France 24', sure: 'REPORTED' },
-  { region: 'RUSSIA–UKRAINE', field: 'war', place: 'Black Sea', text: 'Russia says it hit an arms ship', src: 'Russian MoD', sure: 'CLAIM' },
-  { region: 'RUSSIA–UKRAINE', field: 'war', place: 'Kropyvnytskyi', text: 'strike hits businesses, none hurt', src: 'Ukrinform', sure: 'OFFICIAL' },
-  { region: 'MIDDLE EAST', field: 'war', place: 'Hormuz', text: 'IRGC warns navies backing US blockade', src: 'MEE', sure: 'REPORTED' },
-  { region: 'MIDDLE EAST', field: 'shipping', place: 'Gulf of Oman', text: 'Iran-linked ship tests blockade', src: 'MEE', sure: 'REPORTED' },
+  { region: 'RUSSIA–UKR.', field: 'war', place: 'Nizhny Novgorod', text: 'drones hit 2 plants, governor says', src: 'France 24', sure: 'OFFICIAL' },
+  { region: 'RUSSIA–UKR.', field: 'volcano', place: 'Kamchatka', text: 'Shiveluch erupts; ash 10 km high', src: 'Times Now', sure: 'REPORTED' },
+  { region: 'RUSSIA–UKR.', field: 'war', place: 'Kropyvnytskyi', text: 'strike hits businesses, none hurt', src: 'Ukrinform', sure: 'OFFICIAL' },
+  { region: 'W. EUROPE', field: 'defence', place: 'Vienna', text: 'Austria lifts army service to 9 months', src: 'Reuters', sure: 'OFFICIAL' },
+  { region: 'W. EUROPE', field: 'security', place: 'Paris', text: '40 nations meet on shadow fleet', src: 'France 24', sure: 'CONFIRMED' },
+  { region: 'MIDDLE EAST', field: 'war', place: 'South Syria', text: 'Israeli troops kill 6 gunmen', src: 'Reuters', sure: 'REPORTED' },
   { region: 'MIDDLE EAST', field: 'conflict', place: 'Nablus', text: 'settlers torch cars in Beita', src: 'ToI · MEE', sure: 'CONFIRMED' },
-  { region: 'MIDDLE EAST', field: 'courts', place: 'Israel', text: 'man charged for ramming 5 Arabs', src: 'ToI', sure: 'OFFICIAL' },
-  { region: 'MIDDLE EAST', field: 'diplomacy', place: 'Tehran', text: 'Pakistan’s PM flies in for ECO summit', src: 'Dawn', sure: 'REPORTED' },
-  { region: 'W. EUROPE', field: 'economy', place: 'EU', text: 'EIB poll: 60% hit by energy prices', src: 'Euronews', sure: 'OFFICIAL' },
+  { region: 'MIDDLE EAST', field: 'diplomacy', place: 'Tehran', text: 'Pakistan’s PM at the ECO summit', src: 'Dawn', sure: 'REPORTED' },
+  { region: 'C. ASIA', field: 'politics', place: 'Tashkent', text: 'president’s daughter to lead ruling party', src: 'AFP', sure: 'REPORTED' },
+  { region: 'SOUTH ASIA', field: 'conflict', place: 'Bandarban', text: 'rebel ambush kills 4 troops', src: 'Prothom Alo', sure: 'REPORTED' },
   { region: 'SOUTH ASIA', field: 'courts', place: 'New Delhi', text: 'top court backs Adani’s Dharavi deal', src: 'Reuters', sure: 'CONFIRMED' },
-  { region: 'SOUTH ASIA', field: 'wildlife', place: 'Kuno', text: '4 cubs; India has 66 cheetahs', src: 'DD News', sure: 'REPORTED' },
   { region: 'SOUTH ASIA', field: 'disaster', place: 'Kathmandu', text: 'DNA names 13 flood victims', src: 'Dawn', sure: 'CONFIRMED' },
-  { region: 'SOUTH ASIA', field: 'accident', place: 'Gazipur', text: 'factory boiler blast burns 9', src: 'Daily Star', sure: 'REPORTED' },
-  { region: 'SOUTH ASIA', field: 'health', place: 'Sri Lanka', text: 'state doctors on 24-hour strike', src: 'Ada Derana', sure: 'REPORTED' },
+  { region: 'EAST ASIA', field: 'courts', place: 'Hong Kong', text: 'Abby Choi’s killers get life terms', src: 'AFP', sure: 'CONFIRMED' },
   { region: 'EAST ASIA', field: 'security', place: 'Japan', text: 'US troops’ late drinking banned', src: 'USFJ', sure: 'OFFICIAL' },
   { region: 'EAST ASIA', field: 'defence', place: 'Tokyo', text: '¥70tn 5-year defence plan', src: 'Reuters', sure: 'REPORTED' },
-  { region: 'EAST ASIA', field: 'markets', place: 'Shenzhen', text: 'stocks −3%; Hang Seng −1.7%', src: 'B. Upturn', sure: 'REPORTED' },
+  { region: 'SE ASIA', field: 'protest', place: 'Yangon', text: 'monks march against ICJ Rohingya ruling', src: 'Al Jazeera', sure: 'REPORTED' },
   { region: 'SE ASIA', field: 'politics', place: 'Manila', text: 'VP Duterte testifies at her trial', src: 'Reuters · AP', sure: 'CONFIRMED' },
-  { region: 'SE ASIA', field: 'crime', place: 'Bangkok', text: '8 held in baby-surrogacy ring', src: 'Nation', sure: 'REPORTED' },
-  { region: 'SE ASIA', field: 'economy', place: 'Manila', text: 'US signs $126m economic deal', src: 'SCMP', sure: 'REPORTED' },
   { region: 'OCEANIA', field: 'disaster', place: 'Perth', text: 'Kwinana bushfire emergency', src: 'ABC', sure: 'OFFICIAL' },
   { region: 'OCEANIA', field: 'sport', place: 'Melbourne', text: 'Niemann leads Australian Open', src: 'Sky Sports', sure: 'REPORTED' },
-  { region: 'N. AMERICA', field: 'markets', place: 'New York', text: 'Nvidia −3% before the bell', src: 'Investing.com', sure: 'REPORTED' },
+  { region: 'AFRICA', field: 'sport', place: 'South Africa', text: 'Pretorius, 20, youngest with tons in all 3 formats', src: 'AFP', sure: 'REPORTED' },
+  { region: 'N. AMERICA', field: 'courts', place: 'Washington', text: 'Bolton gets 6 months for leaks', src: 'AFP · Politico', sure: 'CONFIRMED' },
   { region: 'N. AMERICA', field: 'sport', place: 'Los Angeles', text: 'Chiefs beat Rams 17–10 (NFL)', src: 'Sky · ESPN', sure: 'CONFIRMED' },
   { region: 'N. AMERICA', field: 'sport', place: 'NBA', text: 'Dončić 45 as Lakers beat Pelicans', src: 'ESPN', sure: 'REPORTED' },
-  { region: 'SOUTH ASIA', field: 'markets', place: 'Mumbai', text: 'Sensex up ≈0.5% after rate rise', src: 'CNBC', sure: 'CONFIRMED' },
+  { region: 'LATIN AM.', field: 'security', place: 'Havana', text: 'leaflet plane; Cuba scrambles jets', src: 'AP', sure: 'REPORTED' },
+  { region: 'LATIN AM.', field: 'trade', place: 'Montevideo', text: 'Milei takes Mercosur’s chair', src: 'Perfil', sure: 'REPORTED' },
+  { region: 'SPACE/GLOBAL', field: 'crypto', place: 'Bitcoin', text: '2½-year low near $51,500', src: 'CNBC', sure: 'CONFIRMED' },
+  { region: 'EAST ASIA', field: 'markets', place: 'Shenzhen', text: 'stocks −3%; Hang Seng −1.7%', src: 'B. Upturn', sure: 'REPORTED' },
 ];
 const CHECK = '<b>Every story above is from Fri 4 Dec 2026.</b> Left out as <b>Thursday 3 Dec</b> news: Kyiv mall strike · Houthi hit on a Saudi naval base · Bitcoin’s 14% crash · Nvidia’s Huang grilled by senators · Ethiopia’s presidential switch · González back in Caracas. <b>Still to come:</b> Gambia votes Sat 5 Dec.';
 
 /* ===================== regions ===================== */
 const REGIONS = [
   ['N. AMERICA', '#1f4e79'], ['LATIN AM.', '#b4501b'], ['W. EUROPE', '#2a6db0'],
-  ['RUSSIA–UKRAINE', '#5b3a8c'], ['MIDDLE EAST', '#b07a12'], ['AFRICA', '#2a7a3b'],
+  ['RUSSIA–UKR.', '#5b3a8c'], ['MIDDLE EAST', '#b07a12'], ['AFRICA', '#2a7a3b'],
   ['SOUTH ASIA', '#b0245a'], ['EAST ASIA', '#a5141c'], ['SE ASIA', '#1b7d7d'],
-  ['OCEANIA', '#3b5f2a'], ['SPACE/GLOBAL', '#4a4f57'],
+  ['OCEANIA', '#3b5f2a'], ['C. ASIA', '#7a5c2e'], ['SPACE/GLOBAL', '#4a4f57'],
 ];
 const RC = Object.fromEntries(REGIONS.map(([n, c]) => [n, c]));
 
@@ -419,7 +422,7 @@ const LAND = [
   [[44, -14], [50, -16], [47, -25], [44, -22]],
 ];
 function drawMap() {
-  const w = 312, h = 122, x0 = -170, x1 = 180, y0 = 78, y1 = -50;
+  const w = 312, h = 108, x0 = -170, x1 = 180, y0 = 78, y1 = -50;
   const px = (lon) => ((lon - x0) / (x1 - x0)) * w, py = (lat) => ((y0 - lat) / (y0 - y1)) * h;
   let s = `<rect width="${w}" height="${h}" fill="#d9e8f0"/>`;
   LAND.forEach(poly => { s += `<polygon points="${poly.map(([a, b]) => px(a).toFixed(1) + ',' + py(b).toFixed(1)).join(' ')}" fill="#e9dfc6" stroke="#b9a984" stroke-width=".8"/>`; });
